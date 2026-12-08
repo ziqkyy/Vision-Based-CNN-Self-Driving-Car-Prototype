@@ -1,4 +1,3 @@
-[Uploading github_repository_readme.md…]()
 <div align="center">
   <h1>🚗 Vision-Based CNN Self-Driving Car Prototype</h1>
 
