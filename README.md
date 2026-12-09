@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/ESP32--CAM-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32-CAM" />
   </p>
 
-  <img src="docs/images/prototype-front.jpg" width="600" alt="Car prototype" />
+  <img src="vision-cnn-self-driving-prototype/docs/images/prototype-front.jpg" width="600" alt="Car prototype" />
 </div>
 
 ---
@@ -29,7 +29,7 @@ The system integrates a **Custom Convolutional Neural Network (CNN)** trained on
 
 ## ⚙️ How It Works
 
-<img src="docs/images/system-architecture.png" width="800" alt="System architecture" />
+<img src="vision-cnn-self-driving-prototype/docs/images/system-architecture.png" width="800" alt="System architecture" />
 
 1. **ESP32-CAM (on the car)** creates its own Wi-Fi access point and streams live MJPEG video (`http://192.168.4.1:81/stream`).
 2. **Python dashboard (on a laptop)** reads the stream, runs every 4th frame through the CNN and decides `OBSTACLE_DETECTED` or `NO_OBSTACLE`. It sends the decision to the car over Bluetooth serial and shows the live video, the result and its confidence in a web page.
@@ -124,16 +124,16 @@ python app.py
 ## 🖼️ Gallery
 
 #### Dashboard & Prototype Views
-- **Live Telemetry Dashboard - No Obstacle:** <br> <img src="docs/images/ui/no-obstacle.png" width="700" />
-- **Live Telemetry Dashboard - Obstacle Detected:** <br> <img src="docs/images/ui/obstacle.png" width="700" />
-- **Hardware Prototype Setup:** <br> <img src="docs/images/prototype-top.jpg" width="700" />
-- **Test Track:** <br> <img src="docs/images/simulation-track.png" width="700" />
+- **Live Telemetry Dashboard - No Obstacle:** <br> <img src="vision-cnn-self-driving-prototype/docs/images/ui/no-obstacle.png" width="700" />
+- **Live Telemetry Dashboard - Obstacle Detected:** <br> <img src="vision-cnn-self-driving-prototype/docs/images/ui/obstacle.png" width="700" />
+- **Hardware Prototype Setup:** <br> <img src="vision-cnn-self-driving-prototype/docs/images/prototype-top.jpg" width="700" />
+- **Test Track:** <br> <img src="vision-cnn-self-driving-prototype/docs/images/simulation-track.png" width="700" />
 
 #### Model Evaluation (Preliminary Phase, 90:10 Split)
-- **Confusion Matrix:** <br> <img src="docs/images/results/90_10-confusion-matrix.png" width="700" />
-- **Classification Report:** <br> <img src="docs/images/results/90_10-classification-report.png" width="500" />
+- **Confusion Matrix:** <br> <img src="vision-cnn-self-driving-prototype/docs/images/results/90_10-confusion-matrix.png" width="700" />
+- **Classification Report:** <br> <img src="vision-cnn-self-driving-prototype/docs/images/results/90_10-classification-report.png" width="500" />
 
-More graphs are in [`docs/images/results`](docs/images/results).
+More graphs are in [`docs/images/results`](vision-cnn-self-driving-prototype/docs/images/results).
 
 ---
 
