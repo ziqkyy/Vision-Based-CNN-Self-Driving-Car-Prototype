@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Screen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0B0E14; /* Deep, sleek midnight blue/black */
+            --panel-bg: #151A23;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            
+            /* Modern, vibrant tech colors */
+            --danger: #FF3B30;
+            --danger-glow: rgba(255, 59, 48, 0.4);
+            --safe: #34C759;
+            --safe-glow: rgba(52, 199, 89, 0.4);
+            
+            --text-main: #FFFFFF;
+            --text-muted: #8E8E93;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+/* --- WIDER CONTAINER --- */
+        .header-container {
+            position: relative;
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 1500px; /* Widened to push the UiTM logo far to the left */
+            width: 100%;
+        }
+        
+        .header-logo {
+            position: absolute;
+            left: 200px;             /* Stays pinned to the far left edge */
+            top: 50%;            
+            transform: translateY(-50%); 
+            height: 70px;        
+            width: auto;
+        }
+
+        /* --- BIGGER CAR, SHIFTED LEFT --- */
+        .header-car-img {
+            position: absolute;
+            right: 230px;         /* This pushes the car 80px inwards (to the left) toward the text */
+            top: 30%;
+            transform: translateY(-50%);
+            height: 125px;       /* Increased height to mpake the car noticeably bigger */
+            width: auto;
+        }
+
+        .header-text {
+            display: inline-block; /* Keeps the text block centered as a group */
+        }
+        h1 {
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: 1.5px;
+            margin: 0 0 5px 0;
+            color: #FFFFFF;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+/* --- MAIN DASHBOARD PANEL (Apple Liquid Glass) --- */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 30px;
+            
+            /* Frosted milky white base */
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+            /* Heavy iOS-style blur and saturation */
+            backdrop-filter: saturate(180%) blur(30px);
+            -webkit-backdrop-filter: saturate(180%) blur(30px);
+            
+            padding: 35px;
+            border-radius: 24px;
+            
+            /* Deep outer shadow for floating effect, inner shadow for physical volume */
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 
+                        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+                        inset 0 0 20px rgba(255, 255, 255, 0.05);
+                        
+            /* Crisp reflective edges simulating light hitting glass */
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+            
+            max-width: 1000px;
+            width: 100%;
+        }
+
+/* --- CAMERA SECTION (High-Tech Frame) --- */
+        .camera-section {
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #000;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .camera-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .live-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #FF453A;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 69, 58, 0.3);
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #FF453A;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #FF453A;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+/* --- DATA CARDS (Glossy Apple Aesthetic) --- */
+        .data-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+.stat-card {
+            /* Toned down the white for a sleek, dark-matte glass look */
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(15px); /* Softened the blur */
+            -webkit-backdrop-filter: blur(15px);
+            
+            padding: 25px 20px;
+            border-radius: 16px;
+            
+            /* Much softer, thinner borders */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Clean, subtle accent line instead of a glowing neon bar */
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15); /* Just a simple, faint line */
+            /* Removed the heavy box-shadow glow completely */
+        }
+        
+        .data-label {
+            font-size: 14px;
+            /* Changed to an Apple-style off-white to contrast the new bright background */
+            color: #EBEBF5; 
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .data-value {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- DYNAMIC STATUS COLORS --- */
+        .status-danger {
+            color: var(--danger);
+            text-shadow: 0 0 15px var(--danger-glow);
+        }
+        .status-safe {
+            color: var(--safe);
+            text-shadow: 0 0 15px var(--safe-glow);
+        }
+
+        /* --- UPGRADED PROGRESS BAR --- */
+        .progress-bar-bg {
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            height: 10px;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 12px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+        }
+        .fill-danger {
+            background-color: var(--danger);
+            box-shadow: 0 0 10px var(--danger);
+        }
+        .fill-safe {
+            background-color: var(--safe);
+            box-shadow: 0 0 10px var(--safe);
+        }
+
+/* Use this INSTEAD if you want it glued to the bottom of the screen */
+        .dashboard-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header-container">
+        <img src="{{ url_for('static', filename='uitm_logo.png') }}" alt="UiTM Logo" class="header-logo">
+        
+        <div class="header-text">
+            <h1>A VISION-BASED CNN SELF-DRIVING PROTOTYPE</h1>
+            <div class="subtitle">ARDUINO-BASED LANE DETECTION IN SIMULATION</div>
+        </div>
+        <img src="{{ url_for('static', filename='car_prototype.png') }}" alt="Car Prototype" class="header-car-img">
+    </div>
+
+    <div class="dashboard-container">
+        <div class="camera-section">
+            <div class="live-badge">
+                <div class="live-dot"></div> LIVE FEED
+            </div>
+            <img id="camera-feed" src="/video_feed" alt="ESP32-CAM Camera Stream">
+        </div>
+
+        <div class="data-section">
+            
+            <div class="stat-card">
+                <div class="data-label">System Status</div>
+                <div id="status-text" class="data-value status-safe">ANALYZING...</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="data-label">Confidence Level (%)</div>
+                <div id="confidence-text" class="data-value">0.0%</div>
+                <div class="progress-bar-bg">
+                    <div id="confidence-bar" class="progress-bar-fill fill-safe" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="data-label">Hardware Link</div>
+                <div id="hardware-text" class="data-value status-safe">ARDUINO IS CONNECTED</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        setInterval(function() {
+            fetch('/get_ai_data')
+                .then(response => response.json())
+                .then(data => {
+                    const statusEl = document.getElementById('status-text');
+                    const confBarEl = document.getElementById('confidence-bar');
+                    
+                    // Update Text
+                    statusEl.innerText = data.status;
+                    document.getElementById('confidence-text').innerText = data.confidence + "%";
+                    confBarEl.style.width = data.confidence + "%";
+
+                    // Update Glow and Colors based on detection
+                    if(data.status === "OBSTACLE DETECTED") {
+                        statusEl.className = "data-value status-danger";
+                        confBarEl.className = "progress-bar-fill fill-danger";
+                    } else {
+                        statusEl.className = "data-value status-safe";
+                        confBarEl.className = "progress-bar-fill fill-safe";
+                    }
+                })
+                .catch(err => console.error("Waiting for data..."));
+        }, 200); // Polling every 200ms
+    </script>
+
+<div class="dashboard-footer">
+        Copyright &copy; Muhamad Haziq Iqmal Bin Mohd Izani (2024767425), Dr. Gloria Jennis Tan | UiTM Final Year Project | 2026
+    </div>
+
+</body>
+</html>
